@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sorting Hat nyasar ke DM kamu | Be-witched</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Nunito:wght@400;600;800&display=swap">
+<style>
+:root{--chat:#fbf3df;--ink:#3a1418;--wine:#6e1423;--gold:#b8872b;--in:#fff9ea;--out:#6e1423;--outink:#fff3d6;--line:#d9c392;--bar:#f1e4c8;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--chat:#2a1015;--ink:#f6e7c6;--wine:#e7b75a;--gold:#e7b75a;--in:#3b1a20;--out:#a3283d;--line:#5a2a30;--bar:#1c0a0d}}
+:root[data-theme="dark"]{--chat:#2a1015;--ink:#f6e7c6;--wine:#e7b75a;--gold:#e7b75a;--in:#3b1a20;--out:#a3283d;--line:#5a2a30;--bar:#1c0a0d}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;overflow:hidden}
+body{background:radial-gradient(ellipse at 50% 0%,#2b1a3d 0%,#120a1e 60%,#07040c 100%);font-family:Nunito,system-ui,sans-serif;color:var(--ink)}
+button{font:inherit;cursor:pointer}
+.stars{position:absolute;top:0;left:0;width:2px;height:2px;border-radius:50%;background:#fff;box-shadow:40px 80px #fff,120px 30px #ffe9a8,220px 140px #fff,310px 60px #fff,380px 200px #ffe9a8,90px 260px #fff,260px 320px #fff,340px 400px #ffe9a8,30px 420px #fff,170px 480px #fff,420px 90px #fff,500px 250px #fff,560px 40px #ffe9a8,620px 180px #fff,700px 90px #fff,760px 300px #fff,820px 150px #ffe9a8,900px 60px #fff,980px 220px #fff,1060px 120px #fff,1150px 280px #ffe9a8,1240px 70px #fff,1320px 200px #fff,1400px 110px #fff,1500px 260px #fff;opacity:.8;animation:tw 4s ease-in-out infinite alternate}
+@keyframes tw{to{opacity:.35}}
+.moon{position:absolute;top:6%;right:8%;width:70px;height:70px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff7dc,#e8d49a);box-shadow:0 0 60px 10px rgba(255,235,170,.25)}
+#intro{position:fixed;inset:0;transition:opacity .7s}
+#intro.off{opacity:0;pointer-events:none}
+.owl{position:absolute;left:50%;top:14%;margin-left:-45px;font-size:90px;line-height:1;animation:fly 1.8s ease-out both,leave 1.6s ease-in 2.8s forwards}
+@keyframes fly{from{transform:translate(70vw,-12vh) rotate(-10deg)}to{transform:none}}
+@keyframes leave{to{transform:translate(-80vw,-25vh) rotate(8deg)}}
+.stage{position:absolute;left:50%;top:52%;width:260px;height:170px;margin:-60px 0 0 -130px}
+.env{position:relative;width:100%;height:100%;cursor:pointer;animation:drop 1.4s 2s both,sway 3s 3.4s ease-in-out infinite alternate;transition:opacity .6s}
+@keyframes drop{0%{opacity:0;transform:translateY(-45vh) rotate(-14deg)}45%{opacity:1}70%{transform:translateY(10px) rotate(7deg)}100%{opacity:1;transform:none}}
+@keyframes sway{to{transform:rotate(-1.5deg) translateY(-4px)}}
+.env.open{animation:none;cursor:default}
+.env.gone{opacity:0}
+.env .body{position:absolute;inset:0;background:#d8b97a;border-radius:6px;box-shadow:0 20px 40px rgba(0,0,0,.5)}
+.env .letter{position:absolute;left:8%;right:8%;top:10px;height:150px;background:#fffaf0;border-radius:4px;z-index:2;transition:transform .9s .5s ease-out}
+.env .front{position:absolute;inset:0;background:#e6cd94;clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%);z-index:3;border-radius:6px}
+.env .flap{position:absolute;left:0;right:0;top:0;height:100px;background:#c9a25a;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top center;z-index:4}
+.env .seal{position:absolute;left:50%;top:68px;width:46px;height:46px;margin-left:-23px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#d0364a,#7d1020);color:#ffd9a0;font:800 22px Cinzel,serif;display:grid;place-items:center;z-index:5;box-shadow:0 3px 8px rgba(0,0,0,.5);transition:opacity .3s}
+.env.open .flap{transform:rotateX(180deg);z-index:1;transition:transform .6s,z-index 0s .3s}
+.env.open .seal{opacity:0}
+.env.open .letter{transform:translateY(-95px)}
+.hint{position:absolute;left:0;right:0;bottom:-70px;text-align:center;color:#f6e7c6;opacity:.85;animation:fade 1s 3.6s both}
+@keyframes fade{from{opacity:0}}
+#paper{position:fixed;left:50%;top:50%;width:min(340px,88vw);max-height:88dvh;overflow:auto;transform:translate(-50%,-46%) scale(.9);opacity:0;pointer-events:none;background:#fbf0d4;color:#3a1418;border-radius:6px;padding:28px 24px;box-shadow:0 30px 80px rgba(0,0,0,.6);transition:all .7s ease-out;text-align:center;border:1px solid #c9a25a}
+#paper.show{opacity:1;transform:translate(-50%,-50%) scale(1);pointer-events:auto}
+#paper h1{font:800 30px Cinzel,Georgia,serif;margin:0 0 6px;color:#6e1423}
+#paper p{line-height:1.55;margin:10px 0}
+#paper .sig{font-style:italic;margin-top:16px}
+#paper.show .ln{animation:fade .8s both;animation-delay:calc(var(--i)*.5s + .6s)}
+#go{margin-top:16px;padding:12px 22px;border-radius:999px;border:0;background:#6e1423;color:#fff3d6;font-weight:800}
+#go:focus-visible,.c:focus-visible{outline:3px solid #e7b75a;outline-offset:2px}
+.wrap{position:fixed;inset:0;display:none;align-items:center;justify-content:center;padding:12px}
+.wrap.on{display:flex}
+.phone{position:relative;width:min(390px,100%);height:min(800px,100%);background:#000;border-radius:52px;padding:11px;box-shadow:0 0 0 2px #3a3a42,0 0 0 5px #111,0 40px 90px rgba(0,0,0,.7);animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{transform:translateY(100vh) rotate(4deg)}}
+.screen{position:relative;height:100%;background:var(--chat);border-radius:42px;overflow:hidden;display:flex;flex-direction:column}
+.sb{height:44px;flex:none;display:flex;justify-content:space-between;align-items:center;padding:6px 26px 0;font-weight:800;font-size:14px;background:var(--bar);position:relative}
+.notch{position:absolute;left:50%;top:9px;width:96px;height:26px;margin-left:-48px;background:#000;border-radius:20px}
+.bat{display:inline-block;width:22px;height:11px;border:1.5px solid currentColor;border-radius:3px;position:relative;vertical-align:middle;margin-left:3px}
+.bat::before{content:"";position:absolute;inset:1.5px 4px 1.5px 1.5px;background:currentColor;border-radius:1px}
+header{flex:none;display:flex;align-items:center;gap:10px;padding:8px 14px 10px;background:var(--bar);border-bottom:1px solid var(--line)}
+header .bk{font-size:26px;opacity:.7;line-height:1}
+.av{width:38px;height:38px;border-radius:50%;background:var(--wine);display:grid;place-items:center;font-size:20px}
+header b{font-family:Cinzel,Georgia,serif;font-size:16px;display:block;line-height:1.2}
+header small{opacity:.7;font-size:12px}
+#log{flex:1;overflow-y:auto;padding:14px 12px;display:flex;flex-direction:column;gap:6px;scroll-behavior:smooth}
+.m{max-width:80%;padding:8px 12px 6px;border-radius:16px;line-height:1.4;font-size:15px;animation:pop .25s ease-out;position:relative}
+.m .t{display:block;text-align:right;font-size:10.5px;opacity:.6;margin-top:2px}
+.in{background:var(--in);border:1px solid var(--line);border-top-left-radius:4px;align-self:flex-start}
+.out{background:var(--out);color:var(--outink);border-top-right-radius:4px;align-self:flex-end}
+.typing{display:flex;gap:4px;padding:13px}
+.typing i{width:7px;height:7px;border-radius:50%;background:var(--ink);opacity:.4;animation:b 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes b{50%{transform:translateY(-4px);opacity:.9}}
+@keyframes pop{from{opacity:0;transform:scale(.96)}}
+#choices{flex:none;padding:0 12px;display:flex;flex-direction:column;gap:7px}
+#choices:not(:empty){padding:10px 12px;border-top:1px solid var(--line)}
+.c{padding:11px 14px;border-radius:14px;border:1.5px solid var(--wine);background:transparent;color:var(--ink);text-align:left;font-weight:600;font-size:14.5px}
+.c:hover{background:var(--wine);color:var(--chat)}
+.bar{flex:none;display:flex;align-items:center;gap:10px;padding:8px 12px;background:var(--bar);border-top:1px solid var(--line)}
+.fake{flex:1;padding:9px 14px;border-radius:999px;background:var(--in);border:1px solid var(--line);opacity:.6;font-size:14px}
+.home{flex:none;height:22px;background:var(--bar);position:relative}
+.home::after{content:"";position:absolute;left:50%;top:6px;width:120px;height:5px;margin-left:-60px;border-radius:3px;background:var(--ink);opacity:.6}
+.card{align-self:stretch;border:2px solid var(--gold);border-radius:18px;padding:20px 16px;text-align:center;background:linear-gradient(160deg,var(--in),var(--chat));animation:pop .5s ease-out}
+.card .h{font-family:Cinzel,Georgia,serif;font-weight:800;font-size:32px;line-height:1.1;color:var(--wine);margin:4px 0 2px}
+.card .e{font-size:42px}
+.card .menu{font-family:Cinzel,Georgia,serif;font-weight:600;font-size:19px;margin:12px 0 4px}
+.card p{margin:6px 0;line-height:1.45;font-size:14.5px}
+.card .info{margin-top:12px;padding-top:10px;border-top:1px dashed var(--line);font-size:13.5px}
+.card .tag{font-size:12.5px;opacity:.75;margin-top:8px}
+.inv{align-self:stretch;background:#fbf0d4;color:#3a1418;border:1px solid #c9a25a;border-radius:6px;padding:18px 16px;text-align:center;animation:inv 1s ease-out;box-shadow:0 8px 20px rgba(0,0,0,.25)}.inv h3{font:800 20px Cinzel,Georgia,serif;margin:6px 0;color:#6e1423}.inv p{margin:6px 0;line-height:1.45;font-size:14.5px}@keyframes inv{from{opacity:0;transform:translate(60px,-40px) rotate(8deg)}}
+.act{display:flex;gap:8px}
+.act button{flex:1;padding:11px;border-radius:14px;border:1.5px solid var(--wine);font-weight:800}
+.p{background:var(--wine);color:var(--chat)}.s{background:transparent;color:var(--ink)}
+@media (max-width:520px){.wrap{padding:0}.phone{width:100%;height:100%;border-radius:0;padding:0;box-shadow:none}.screen{border-radius:0}.sb,.home{display:none}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important;transition-duration:.01s!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="stars"></div><div class="moon"></div>
+
+<div id="intro">
+  <div class="owl" aria-hidden="true">🦉</div>
+  <div class="stage">
+    <div class="env" id="env" role="button" tabindex="0" aria-label="Buka surat">
+      <div class="body"></div><div class="letter"></div><div class="front"></div><div class="flap"></div><div class="seal">B</div>
+      <div class="hint">Ada surat untukmu. Ketuk untuk membuka.</div>
+    </div>
+  </div>
+  <div id="paper" role="dialog" aria-label="Surat dari Be-witched">
+    <h1 class="ln" style="--i:0">Be-witched</h1>
+    <p class="ln" style="--i:1">Kepada yang terhormat pembaca,</p>
+    <p class="ln" style="--i:2">Dengan berat hati kami beritahukan bahwa kamu belum diterima di Hogwarts. Tapi dengan senang hati kami beritahukan bahwa kamu sangat diterima di stand kami.</p>
+    <p class="ln" style="--i:3">Sorting Hat sudah menunggu di DM-mu. Ia punya beberapa pertanyaan.</p>
+    <p class="ln sig" style="--i:4">Hormat kami,<br>Kepala Stand Be-witched</p>
+    <button id="go" class="ln" style="--i:5">Buka DM 🪄</button>
+  </div>
+</div>
+
+<div class="wrap" id="wrap">
+  <div class="phone"><div class="screen">
+    <div class="sb"><span id="clk">9:41</span><span class="notch"></span><span>5G <i class="bat"></i></span></div>
+    <header><span class="bk">‹</span><div class="av">🎩</div><div><b>Sorting Hat</b><small id="st">online</small></div></header>
+    <div id="log" aria-live="polite"></div>
+    <div id="choices"></div>
+    <div class="bar"><div class="fake">Ketik pesan</div><span aria-hidden="true">🎤</span></div>
+    <div class="home"></div>
+  </div></div>
+</div>
+
+<script>
+// Ganti info acara di sini
+const LOKASI="Halaman Aula Abdjan Soelaeman, UIN SGD Bandung", TANGGAL="Rabu, 2 Desember 2026";
+const H={
+G:{n:"Gryffindor",e:"🦁",m:"Gryffinbites",d:"Aci goreng renyah, ayam suwir, sambal merah.",q:"Kamu gigit dulu, mikir belakangan."},
+S:{n:"Slytherin",e:"🐍",m:"Slytherin Potion",d:"Namanya potion, ternyata bisa dikunyah. Lupis hijau berbentuk segitiga, ditaburi kelapa parut, saus manis.",q:"Kamu nggak mau ketipu, tapi diam-diam suka kejutan."},
+H:{n:"Hufflepuff",e:"🦡",m:"Butterbeer",d:"Dingin, berbusa, ada lemonnya.",q:"Kamu bikin suasana adem dan gampang diajak ke mana aja."}
+};
+const Q0=[
+["Pertanyaan pertama. Temanmu ngajak ke tempat jajan yang belum pernah kamu tahu. Kamu...",[["Langsung gas","G"],["Tanya dulu, tempatnya gimana","S"],["Ikut aja, yang penting dijajanin","H"]]],
+["Sampai sana, antreannya panjang banget. Kamu...",[["Tetap antre, penasaran","G"],["Intip dulu antrean mana yang paling cepat","S"],["Ngobrol sama orang di depan biar nggak bosan","H"]]],
+["Terakhir. Kamu dikasih makanan yang nggak jelas isinya. Kamu...",[["Langsung gigit","G"],["Bongkar dulu, cek isinya","S"],["Bagi dua sama teman","H"]]]
+];
+const Q=[
+["Pertanyaan pertama. Temanmu ngajak ke tempat jajan yang belum pernah kamu tahu. Kamu...",[["Langsung gas","G","berani juga kamu."],["Tanya dulu, tempatnya gimana","S","wajar. kamu suka tahu duluan."],["Ikut aja, yang penting dijajanin","H","enak ya jadi kamu. hidup tinggal ikut arus."]]],
+["Sampai sana, antreannya panjang banget. Kamu...",[["Tetap antre, penasaran","G","sabar tapi nekat. kombinasi bahaya."],["Intip dulu antrean mana yang paling cepat","S","aku lihat kamu ngitung. aku suka."],["Ngobrol sama orang di depan biar nggak bosan","H","kamu pasti dapat teman baru sebelum dapat jajanan."]]],
+["Kamu dikasih makanan yang nggak jelas isinya. Kamu...",[["Langsung gigit","G","hmm. semoga bukan jebakan."],["Bongkar dulu, cek isinya","S","detektif jajan. dicatat."],["Bagi dua sama teman","H","dua orang keracunan lebih baik dari satu. eh, maksudku, manis sekali."]]],
+["Temanmu bilang: cobain deh, ini beda dari yang biasa. Kamu...",[["Langsung coba","G","berani. aku suka."],["Tanya dulu bahannya apa","S","hitung risiko dulu. bijak."],["Tunggu teman, coba bareng-bareng","H","kita coba bareng-bareng. manis."]]],
+["Terakhir. Jajananmu sudah datang. Kamu...",[["Makan dulu, nanti keburu dingin","G","foto? nanti saja."],["Atur posisi dulu, baru foto","S","estetika adalah strategi."],["Foto bareng teman dulu","H","kenangan lebih penting dari kalori."]]]
+];
+const P={G:["partner jajan idealmu: Hufflepuff.","pesan Gryffinbites bareng Butterbeer. Sambal merahnya diredam yang dingin dan berbusa."],S:["partner jajan idealmu: Gryffindor.","dia yang nyobain duluan, kamu yang nunggu reaksinya. Pesan Slytherin Potion buat dibagi berdua."],H:["partner jajan idealmu: Slytherin.","dia cari antrean tercepat, kamu yang bawain Butterbeer. Terus bagi Slytherin Potion bareng-bareng."]};
+const $=id=>document.getElementById(id);
+const log=$("log"),ch=$("choices"),st=$("st");
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const now=()=>new Date().toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit"}).replace(".",":");
+$("clk").textContent=now();
+let score,first,ready=false,secretDone=false;const seen=new Set();
+
+// Intro: surat
+setTimeout(()=>ready=true,3400);
+function openEnv(){
+  if(!ready||$("env").classList.contains("open"))return;
+  $("env").classList.add("open");
+  setTimeout(()=>$("env").classList.add("gone"),1500);
+  setTimeout(()=>$("paper").classList.add("show"),1700);
+}
+$("env").onclick=openEnv;
+$("env").onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openEnv()}};
+$("go").onclick=()=>{
+  $("paper").classList.remove("show");$("intro").classList.add("off");
+  setTimeout(()=>{$("intro").style.display="none";$("wrap").classList.add("on");setTimeout(start,900)},500);
+};
+
+// Chat
+function add(t,c){
+  const d=document.createElement("div");d.className="m "+c;
+  d.appendChild(document.createTextNode(t));
+  const s=document.createElement("span");s.className="t";s.textContent=now()+(c==="out"?" ✓✓":"");d.appendChild(s);
+  log.appendChild(d);log.scrollTop=log.scrollHeight;
+}
+async function hat(lines){
+  for(const t of lines){
+    st.textContent="mengetik...";
+    const ty=document.createElement("div");ty.className="m in typing";ty.innerHTML="<i></i><i></i><i></i>";
+    log.appendChild(ty);log.scrollTop=log.scrollHeight;
+    await wait(500+Math.min(t.length*14,900));
+    ty.remove();add(t,"in");
+  }
+  st.textContent="online";
+}
+function options(list,cb){
+  ch.innerHTML="";
+  list.forEach(([t,v,r])=>{const b=document.createElement("button");b.className="c";b.textContent=t;
+    b.onclick=()=>{ch.innerHTML="";add(t,"out");cb(v,r)};ch.appendChild(b)});
+  log.scrollTop=log.scrollHeight;
+}
+async function start(){
+  log.innerHTML="";ch.innerHTML="";score={G:0,S:0,H:0};first=null;
+  await hat(["halo.","aku udah ngawasin kamu dari tadi di bazar.","kamu kelihatan bingung mau jajan apa.","boleh aku tebak sifatmu?"]);
+  options([["Boleh, tebak aja","a"],["Ini siapa sih, serem banget 😭","b"]],async v=>{
+    if(v==="a")await hat(["oke. kamu lagi laper banget, tapi gengsi bilang."]);
+    else await hat(["aku topi. topi tidak serem.","topi cuma tahu segalanya.","lima pertanyaan, abis itu aku pergi."]);
+    ask(0);
+  });
+}
+async function ask(i){
+  if(i>=Q.length)return result();
+  await hat([Q[i][0]]);
+  options(Q[i][1],async(v,r)=>{score[v]++;if(!first)first=v;if(r)await hat([r]);ask(i+1)});
+}
+async function result(){
+  const max=Math.max(...Object.values(score));
+  const win=score[first]===max?first:Object.keys(score).find(k=>score[k]===max);
+  const h=H[win];seen.add(win);
+  await hat(["hmm.","hmm hmm.","baik. aku sudah memutuskan."]);
+  await wait(500);
+  await hat([h.n.toUpperCase()+"!"]);
+  const c=document.createElement("div");c.className="card";
+  c.innerHTML=`<div class="e">${h.e}</div><div class="h">${h.n}</div><p>${h.q}</p>
+  <div class="menu">Takdirmu: ${h.m}</div><p>${h.d}</p>
+  <div class="info">Buktikan di stand <b>Be-witched</b><br>${LOKASI}<br>${TANGGAL}</div>
+  <div class="tag">Screenshot kartu ini, pamerkan ke story, lalu tag temanmu.</div>`;
+  log.appendChild(c);log.scrollTop=log.scrollHeight;
+  await wait(600);
+  await hat(["hasilmu sudah ditentukan. jangan protes ke aku."]);
+  if(seen.size===3&&!secretDone){secretDone=true;await secret()}
+  else await hat(["bawa teman, biar kalian bisa debat topi mana yang salah. 🪄"]);
+  finish(h);
+}
+async function secret(){
+  await hat(["tunggu.","tiga kali tes, tiga asrama berbeda?","hmm. kamu nggak punya asrama.","kamu cuma rakus."]);
+  await wait(400);
+  const c=document.createElement("div");c.className="card";
+  c.innerHTML=`<div class="e">🪄</div><div class="h">Penyihir Rakus</div><p>Gryffindor, Slytherin, Hufflepuff. Semuanya kamu coba.</p>
+  <div class="menu">Takdirmu: pesan ketiganya</div><p>Gryffinbites, Slytherin Potion, dan Butterbeer.</p>
+  <div class="info">Buktikan di stand <b>Be-witched</b><br>${LOKASI}<br>${TANGGAL}</div>`;
+  log.appendChild(c);log.scrollTop=log.scrollHeight;
+  await wait(1200);
+  await hat(["eh, ada yang ketuk jendelaku.","burung hantu. dia bawa surat untukmu."]);
+  const v=document.createElement("div");v.className="inv";
+  v.innerHTML=`<div style="font-size:34px">🦉</div><h3>Undangan Resmi</h3><p>Kepada penyihir yang rakus,</p><p>Kamu diundang ke stand Be-witched.<br><b>${TANGGAL}</b><br>${LOKASI}</p><p><i>Datang lapar. Bawa teman.</i></p>`;
+  log.appendChild(v);log.scrollTop=log.scrollHeight;
+  await wait(1200);
+}
+async function restart(){
+  ch.innerHTML="";add("Ulangi tes","out");score={G:0,S:0,H:0};first=null;
+  await hat(["oh, mau tes ulang?","boleh. topi nggak keberatan. siapa tahu jawabanmu berubah.","aku tanya lagi ya."]);
+  ask(0);
+}
+function finish(h){
+  ch.innerHTML='<div class="act"><button class="s" id="re">Ulangi tes</button><button class="p" id="sh">Bagikan</button></div>';
+  $("re").onclick=restart;
+  $("sh").onclick=()=>{
+    const txt=`Aku ${h.n} dan takdirku ${h.m}! Coba tes Sorting Hat dari stand Be-witched: ${location.href}`;
+    if(navigator.share){navigator.share({text:txt}).catch(()=>{})}
+    else if(navigator.clipboard){navigator.clipboard.writeText(txt).then(()=>{$("sh").textContent="Tersalin"}).catch(()=>{})}
+  };
+}
+</script>
+</body>
+</html>
